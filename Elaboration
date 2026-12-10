@@ -1,0 +1,72 @@
+Laboratory Summit Investigation:
+Platform: TryHackMe
+Dificulty:easy
+Tools: Mail, Malware Sandbox, Firewall manage, DNS Filter, Sigma ruler builder.
+
+Purpose: 
+the purpose of this document is not only apply the pyramid of pain, but also evidentiality the knownledge in different aspects
+of SOC 1 activitys like the management of a type of SIEM, the understandint of protocols, ips, dns.
+
+Escenary:
+In this Document you will see how two teams work together, with the purpose of making more efficient 
+defenses, By the use of a SIEM that has different tools and using the pyramid of pain's the attacker will send
+different malwares each time the defense side put a rule that detect the malware, the pentester is gonna require another type of approach
+so at the end the defense side base on the pyramid of pains is gonna make so difficult for the pentester to continue the attack, that him
+is gonna retire.
+
+
+
+1. First Malware(Hash Values):
+The firs malware sent you can see it in the other document there are the images of each malware
+-The malware is sent and is proccesed in Malwsare box, is a zone that check our archives
+-in the analysis appears:
+name of the file:sample1.exe
+OS:	Windows 10x64 v1803
+And different tipes o hash values, hash values are unique for each file. but it can be easy to pass
+in the pyramid of pain hash values are a easy defense because only changing one caracter can make undetectable
+
+The has values of this file are:
+MD5	cbda8ae000aa9cbe7c8b982bae006c2a
+SHA1	83d2791ca93e58688598485aa62597c0ebbf7610
+SHA256	9c550591a25c6228cb7d74d970d133d75c961ffed2ef7180144859cc09efca8c
+So we come to the menu of this SIEM and click in manage Hashes there we gonna put the criptographyc hash that 
+we want to use in this case i put MD5 and put the hash value there
+succesfully blocking this malware. hash values are easy so we go up in the pyramid
+
+2. Second malware(Ip address):
+The second malware 
+it has the same specs but this time it has Nertwork Activity showing of
+-in the analysis appears the same file with different connections with different ips 3 different ip 2 makes a connection
+with microsoft via 443 and then we see a connection with what apperantaly is a hosting website makes connection and then
+it then we see a get petition to a suspicius url. so seen the supicius moves like first two oficial connection with microsoft
+and the a misterious connection with a very different ip(what means another location for the same file) using a website of hosting
+and then make a get with a suspicius url that seens is to go a certain ip, we need to block it.
+so we go to firewall managemente.
+go to rules and put any source that want to eggres to this deny it so we can assure this ip is not more accesible
+
+3. Third malware(Domain names)
+the third malware so this time are the dommain names, in this case we see
+-in the analysis we see 2 domain request one oficial and one suspicius emudyn.bresonicz.info
+is suspicius because when this domain is connected this do it for 80 port which is not a safe port not only that but also there
+is a http request that is about some suspicius archive call: backdoor.exe
+so we go to dns filter we put the name of the rule categorize the archive and enter the domain 
+emudyn.bresonicz.info
+
+4. four malware(Host artifacts)
+The four malware
+-in this appears what is seen the activity in a local host in a windows set up the registry activity in there we only see
+one anomaly is:
+process:(3806)sample4.exe
+key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Real-Time Protection
+operation: write
+name: DisableRealtimeMonitoring
+value:1
+So what is happening is that someone deactives the Real time monitoring meaning this
+host doesn't have any security making it vulnerable. do is going to Sigma Rule builder
+And then in there we go to sysmon event logs then go down and put registry modifications
+there i put the key the name of the key the value and in base of ATT&CK ID i put the tecnique 
+that is trying to use in this case is Defense Evasion.
+
+5. Five malware(Network Artifacts)
+
+
