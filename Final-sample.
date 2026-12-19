@@ -68,7 +68,7 @@ there i put the key the name of the key the value and in base of ATT&CK ID i put
 that is trying to use in this case is Defense Evasion.
 
 5. Five malware(Network Artifacts)
-So we come to the final sample and this one beats me.
+So we come to almost the final sample and this one beats me.
 So in this five malware the attacker reveals he has a connection with one host and he has complete control of protocols and artifacts 
 in the logs of this affected system i didn't realize the fact that this means he can change constanly the ip the protocols.
 i realize that there is a outgoing connection with two ip  source: 10.10.15.12, and a destination: 51.102.10.19 the frecuency whats of 30 minutes
@@ -82,3 +82,22 @@ Frequency (seconds):1800
 ATT&CK ID:Command and control
 
 to finish i search help in google because i couldn't, understand what i was missing and the email respons himself but i didn't realize 
+
+
+6. Six malware(TTPs):
+the final one:
+after making a painful journey for the pentester he finally admits that he is in problems.
+-he shows all the comands logs he used for the past attacks using the path %temp%(this is a shortcut to t) in there he use a file name exfiltr8.log with this archives he use
+this to transport and know different information, with this knowledge he used it for attacking in different forms the machine.
+so because this one was a infiltration in our machine we use sigma rule builder.
+then we go to Sysmon Event Logs, because then we go to file creation and modification, because in base of the log we see, there is modification of one archive which was 
+the one sending information to the attacker machine.
+
+File Path: %temp%
+File Name: exfiltr8.log
+ATT&CK ID: Collection 
+
+
+conclusions:
+at the end it has the five part that results for me the difficult one. we see diferent parts of the pyramid of pain also there was the appear of mitre it was crucial
+for the five 
